@@ -29,7 +29,7 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
   const [players, setPlayers] = React.useState<Player[]>(mockPlayers);
   const [round, setRound] = React.useState(1);
   const [currentVotingPaintingIndex, setCurrentVotingPaintingIndex] = React.useState(0);
-  const gameId = params.gameId;
+  const gameId = React.use(params).gameId;
 
   // In a real app, this would be determined by the game state from the server
   const paintingsForRound = React.useMemo(() => allPaintings.slice(0, 2), []);
