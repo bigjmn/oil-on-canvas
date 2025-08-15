@@ -18,9 +18,10 @@ interface LobbyProps {
   players: Player[];
   gameId: string;
   onStartGame: () => void;
+  isHost: boolean;
 }
 
-export default function Lobby({ players, gameId, onStartGame }: LobbyProps) {
+export default function Lobby({ players, gameId, onStartGame, isHost }: LobbyProps) {
   const { toast } = useToast();
 
   const handleShare = () => {
@@ -65,10 +66,14 @@ export default function Lobby({ players, gameId, onStartGame }: LobbyProps) {
         </div>
       </CardContent>
       <CardFooter>
-        {/* In a real app, this would be conditionally rendered for the host */}
-        <Button onClick={onStartGame} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-          Start Game
-        </Button>
+        {isHost && (
+          <Button onClick={onStartGame} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={players.length < 2}>
+            {players.length < 2 ? 'Waiting for more players...' : 'Start Game'}
+          </Button>
+        )}
+        {!isHost && (
+          <p className="text-center w-full text-muted-foreground">The host will start the game soon...</p>
+        )}
       </CardFooter>
     </Card>
   );

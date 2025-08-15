@@ -26,9 +26,10 @@ interface ScoreboardProps {
   round: number;
   players: Player[];
   onNextRound: () => void;
+  isHost: boolean;
 }
 
-export default function Scoreboard({ round, players, onNextRound }: ScoreboardProps) {
+export default function Scoreboard({ round, players, onNextRound, isHost }: ScoreboardProps) {
   const sortedPlayers = React.useMemo(() => {
     return [...players].sort((a, b) => b.score - a.score);
   }, [players]);
@@ -74,9 +75,14 @@ export default function Scoreboard({ round, players, onNextRound }: ScoreboardPr
         </Table>
       </CardContent>
       <CardFooter>
-        <Button onClick={onNextRound} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-          {round < 3 ? `Start Round ${round + 1}` : 'View Final Winner'}
-        </Button>
+        {isHost && (
+             <Button onClick={onNextRound} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                {round < 3 ? `Start Round ${round + 1}` : 'Play Again'}
+             </Button>
+        )}
+        {!isHost && (
+            <p className="text-center w-full text-muted-foreground">Waiting for the host...</p>
+        )}
       </CardFooter>
     </Card>
   );

@@ -24,6 +24,11 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import type { DialogProps } from '@radix-ui/react-dialog';
+import { db } from '@/lib/firebase';
+import { doc, getDoc, collection, addDoc } from 'firebase/firestore';
+import React from 'react';
+import { Loader2 } from 'lucide-react';
+
 
 const formSchema = z.object({
   username: z.string().min(2, {
@@ -41,6 +46,7 @@ const formSchema = z.object({
 export function JoinGameDialog({ ...props }: DialogProps) {
   const router = useRouter();
   const { toast } = useToast();
+  const [isJoining, setIsJoining] = React.useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,21 +56,58 @@ export function JoinGameDialog({ ...props }: DialogProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Mock game joining
-    console.log('Joining game with:', values);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsJoining(true);
+    const { username, roomCode } = values;
+    const gameId = roomCode.toUpperCase();
 
-    // In a real app, you'd validate the room code and username against a database.
-    // For now, we assume any 4-char code is valid.
-    
-    localStorage.setItem('artful-antics-user', JSON.stringify({ username: values.username, isHost: false }));
+    try {
+      const gameDocRef = doc(db, 'games', gameId);
+      const gameDoc = await getDoc(gameDocRef);
 
-    toast({
-      title: 'Joining Game',
-      description: `Welcome, ${values.username}!`,
-    });
+      if (!gameDoc.exists()) {
+        toast({
+          variant: 'destructive',
+          title: 'Game not found',
+          description: `The room code "${gameId}" does not exist. Please check and try again.`,
+        });
+        setIsJoining(false);
+        return;
+      }
+      
+      const gameData = gameDoc.data();
+      if (gameData.phase !== 'lobby') {
+         toast({
+          variant: 'destructive',
+          title: 'Game in progress',
+          description: `This game has already started. You can't join now.`,
+        });
+        setIsJoining(false);
+        return;
+      }
 
-    router.push(`/games/${values.roomCode.toUpperCase()}`);
+      const player = { username, score: 0, isHost: false };
+      const playersColRef = collection(db, 'games', gameId, 'players');
+      const playerDocRef = await addDoc(playersColRef, player);
+
+      localStorage.setItem('artful-antics-user', JSON.stringify({ id: playerDocRef.id, username, isHost: false }));
+
+      toast({
+        title: 'Joining Game',
+        description: `Welcome, ${values.username}!`,
+      });
+
+      router.push(`/games/${gameId}`);
+
+    } catch (error) {
+       console.error("Error joining game:", error);
+       toast({
+        variant: 'destructive',
+        title: 'Uh oh! Something went wrong.',
+        description: 'There was a problem joining the game. Please try again.',
+      });
+      setIsJoining(false);
+    }
   }
 
   return (
@@ -85,7 +128,7 @@ export function JoinGameDialog({ ...props }: DialogProps) {
                 <FormItem>
                   <FormLabel>Username</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Frida Kahlolo" {...field} />
+                    <Input placeholder="e.g., Frida Kahlolo" {...field} disabled={isJoining}/>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -102,6 +145,7 @@ export function JoinGameDialog({ ...props }: DialogProps) {
                       placeholder="ABCD"
                       {...field}
                       onChange={(e) => field.onChange(e.target.value.toUpperCase())}
+                      disabled={isJoining}
                     />
                   </FormControl>
                   <FormMessage />
@@ -109,7 +153,10 @@ export function JoinGameDialog({ ...props }: DialogProps) {
               )}
             />
             <DialogFooter className="pt-4">
-              <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">Join the Gallery</Button>
+              <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90" disabled={isJoining}>
+                {isJoining && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Join the Gallery
+              </Button>
             </DialogFooter>
           </form>
         </Form>

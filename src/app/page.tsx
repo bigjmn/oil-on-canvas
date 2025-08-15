@@ -9,6 +9,11 @@ import { Paintbrush, Users } from 'lucide-react';
 export default function Home() {
   const [isCreateDialogOpen, setCreateDialogOpen] = React.useState(false);
   const [isJoinDialogOpen, setJoinDialogOpen] = React.useState(false);
+  
+  React.useEffect(() => {
+    // Clear user data on visiting home page to ensure clean slate for new games
+    localStorage.removeItem('artful-antics-user');
+  }, [])
 
   return (
     <>
