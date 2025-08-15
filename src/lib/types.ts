@@ -7,11 +7,9 @@ export interface Player {
 
 export interface Painting {
   id: string;
-  title: string;
-  artist: string;
-  year: string;
-  imageUrl: string;
-  imageHint: string;
+  Title: string;
+  Artist: string;
+  ImageURL: string;
 }
 
 export interface Submission {

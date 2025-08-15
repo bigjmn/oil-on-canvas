@@ -77,19 +77,18 @@ export default function SubmissionPhase({ round, paintings, onSubmissionEnd }: S
             <div key={painting.id} className="flex flex-col gap-4">
               <div className="aspect-[3/4] overflow-hidden rounded-lg border-4 border-card shadow-lg">
                 <Image
-                  src={painting.imageUrl}
-                  alt={painting.title}
+                  src={painting.ImageURL}
+                  alt={painting.Title}
                   width={400}
                   height={500}
                   className="object-cover w-full h-full transition-transform hover:scale-105"
-                  data-ai-hint={painting.imageHint}
                 />
               </div>
               <div className="flex flex-col gap-2">
                 <Textarea placeholder="Enter your hilarious title..." rows={2} />
                 <Button
                   variant="outline"
-                  onClick={() => handleGetSuggestion(painting.id, painting.imageUrl)}
+                  onClick={() => handleGetSuggestion(painting.id, painting.ImageURL)}
                   disabled={loadingSuggestions[painting.id]}
                 >
                   {loadingSuggestions[painting.id] ? (

@@ -47,12 +47,11 @@ export default function VotingPhase({ round, painting, submissions, players, onV
     <div className="grid lg:grid-cols-2 gap-8 items-start">
         <div className="aspect-[3/4] overflow-hidden rounded-lg border-4 border-card shadow-lg sticky top-8 w-full max-w-md mx-auto lg:max-w-none">
             <Image
-                src={painting.imageUrl}
-                alt={painting.title}
+                src={painting.ImageURL}
+                alt={painting.Title}
                 width={600}
                 height={800}
                 className="object-cover w-full h-full"
-                data-ai-hint={painting.imageHint}
             />
         </div>
 
@@ -67,7 +66,7 @@ export default function VotingPhase({ round, painting, submissions, players, onV
                     {showResults ? "Results" : "Choose the Best Title"}
                 </CardTitle>
                  <CardDescription>
-                    {painting.title} by {painting.artist}
+                    {painting.Title} by {painting.Artist}
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
