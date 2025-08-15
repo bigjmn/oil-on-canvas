@@ -1,0 +1,347 @@
+[
+  {
+    "Title": "Mona Lisa",
+    "Artist": "Leonardo da Vinci",
+    "ImageURL": "https://uploads5.wikiart.org/00475/images/leonardo-da-vinci/0000136308-og.JPG!Large.JPG"
+  },
+  {
+    "Title": "The Last Supper",
+    "Artist": "Leonardo da Vinci",
+    "ImageURL": "https://uploads4.wikiart.org/00178/images/leonardo-da-vinci/ltima-cena-da-vinci-5.jpg!Large.jpg"
+  },
+  {
+    "Title": "The School of Athens",
+    "Artist": "Raphael",
+    "ImageURL": "https://uploads6.wikiart.org/00475/images/raphael/1-xvkpn0qm3eiqpzivkggfea.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Birth of Venus",
+    "Artist": "Sandro Botticelli",
+    "ImageURL": "https://uploads6.wikiart.org/images/sandro-botticelli/the-birth-of-venus-1485(1).jpg!Large.jpg"
+  },
+  {
+    "Title": "Primavera",
+    "Artist": "Sandro Botticelli",
+    "ImageURL": "https://uploads5.wikiart.org/00129/images/sandro-botticelli/primavera.jpg!Large.jpg"
+  },
+  {
+    "Title": "Girl with a Pearl Earring",
+    "Artist": "Johannes Vermeer",
+    "ImageURL": "https://uploads0.wikiart.org/00380/images/johannes-vermeer/1-girl-with-a-pearl-earring-johannes-vermeer.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Milkmaid",
+    "Artist": "Johannes Vermeer",
+    "ImageURL": "https://uploads0.wikiart.org/images/johannes-vermeer/the-milkmaid.jpg!Large.jpg"
+  },
+  {
+    "Title": "View of Delft",
+    "Artist": "Johannes Vermeer",
+    "ImageURL": "https://uploads8.wikiart.org/00129/images/johannes-vermeer/view-on-delft.jpg!Large.jpg"
+  },
+  {
+    "Title": "Starry Night",
+    "Artist": "Vincent van Gogh",
+    "ImageURL": "https://uploads0.wikiart.org/00175/images/vincent-van-gogh/starry-night-over-the-rhone.jpg!Large.jpg"
+  },
+  {
+    "Title": "Sunflowers (1888)",
+    "Artist": "Vincent van Gogh",
+    "ImageURL": "https://uploads8.wikiart.org/images/vincent-van-gogh/still-life-vase-with-twelve-sunflowers.jpg!Large.jpg"
+  },
+  {
+    "Title": "Caf\u00e9 Terrace at Night",
+    "Artist": "Vincent van Gogh",
+    "ImageURL": "https://uploads2.wikiart.org/images/vincent-van-gogh/cafe-terrace-place-du-forum-arles-1888(1).jpg!Large.jpg"
+  },
+  {
+    "Title": "The Night Watch",
+    "Artist": "Rembrandt van Rijn",
+    "ImageURL": "https://uploads7.wikiart.org/00121/images/rembrandt/2.jpg!Large.jpg"
+  },
+  {
+    "Title": "Self-Portrait with Two Circles",
+    "Artist": "Rembrandt van Rijn",
+    "ImageURL": "https://www.wikiart.org/store/media/catalog/product/cache/54a4ffdcd12dd638f45928ce89a986eb/2/7/279159_v1.jpg"
+  },
+  {
+    "Title": "The Anatomy Lesson of Dr. Nicolaes Tulp",
+    "Artist": "Rembrandt van Rijn",
+    "ImageURL": "https://uploads6.wikiart.org/images/rembrandt/the-anatomy-lesson-of-dr-nicolaes-tulp-1632.jpg!Large.jpg"
+  },
+  {
+    "Title": "Las Meninas",
+    "Artist": "Diego Vel\u00e1zquez",
+    "ImageURL": "https://uploads7.wikiart.org/00142/images/diego-velazquez/las-meninas.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Rokeby Venus",
+    "Artist": "Diego Vel\u00e1zquez",
+    "ImageURL": "https://uploads5.wikiart.org/images/diego-velazquez/the-surrender-of-breda-1635.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Garden of Earthly Delights",
+    "Artist": "Hieronymus Bosch",
+    "ImageURL": "https://uploads7.wikiart.org/images/hieronymus-bosch/the-garden-of-earthly-delights-1515-7.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Hay Wain",
+    "Artist": "John Constable",
+    "ImageURL": "https://uploads3.wikiart.org/images/john-constable/the-hay-wain-1821.jpg!Large.jpg"
+  },
+  {
+    "Title": "Whistler's Mother",
+    "Artist": "James McNeill Whistler",
+    "ImageURL": "https://uploads8.wikiart.org/temp/9885d48b-14af-45e6-a712-07f000cff2c8.jpg!Portrait.jpg"
+  },
+  {
+    "Title": "The Persistence of Memory",
+    "Artist": "Salvador Dal\u00ed",
+    "ImageURL": "https://uploads1.wikiart.org/00475/images/salvador-dali/w1siziisijm4njq3mcjdlfsiccisimnvbnzlcnqilcitcxvhbgl0esa5mcatcmvzaxplidiwmdb4mjawmfx1mdazzsjdxq.jpg!Large.jpg"
+  },
+  {
+    "Title": "Liberty Leading the People",
+    "Artist": "Eug\u00e8ne Delacroix",
+    "ImageURL": "https://uploads1.wikiart.org/00458/images/eugene-delacroix/liberty-leading-the-people-delacroix-eug-ne-1830.JPG!Large.JPG"
+  },
+  {
+    "Title": "The Raft of the Medusa",
+    "Artist": "Th\u00e9odore G\u00e9ricault",
+    "ImageURL": "https://uploads1.wikiart.org/00129/images/theodore-gericault/the-raft-of-the-medusa.jpg!Large.jpg"
+  },
+  {
+    "Title": "Olympia",
+    "Artist": "\u00c9douard Manet",
+    "ImageURL": "https://uploads0.wikiart.org/images/edouard-manet/the-reading-1869.jpg"
+  },
+  {
+    "Title": "Luncheon on the Grass",
+    "Artist": "\u00c9douard Manet",
+    "ImageURL": "https://uploads3.wikiart.org/images/edouard-manet/luncheon-in-the-studio-1868.jpg!Large.jpg"
+  },
+  {
+    "Title": "Impression, Sunrise",
+    "Artist": "Claude Monet",
+    "ImageURL": "https://uploads0.wikiart.org/00129/images/claude-monet/impression-sunrise.jpg!Large.jpg"
+  },
+  {
+    "Title": "Water Lilies (Nymph\u00e9as)",
+    "Artist": "Claude Monet",
+    "ImageURL": "https://uploads3.wikiart.org/images/claude-monet/water-lilies-1919-1.jpg!Large.jpg"
+  },
+  {
+    "Title": "Ballet Rehearsal",
+    "Artist": "Edgar Degas",
+    "ImageURL": "https://uploads6.wikiart.org/00260/images/edgar-degas/ballet-rehearsal-1873.jpg!Large.jpg"
+  },
+  {
+    "Title": "A Sunday Afternoon on the Island of La Grande Jatte",
+    "Artist": "Georges Seurat",
+    "ImageURL": "https://uploads7.wikiart.org/00142/images/57726d80edc2cb3880b482e1/a-sunday-on-la-grande-jatte-georges-seurat-1884.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Card Players",
+    "Artist": "Paul C\u00e9zanne",
+    "ImageURL": "https://uploads5.wikiart.org/images/paul-cezanne/the-card-players-1892.jpg!Large.jpg"
+  },
+  {
+    "Title": "Mont Sainte-Victoire",
+    "Artist": "Paul C\u00e9zanne",
+    "ImageURL": "https://uploads6.wikiart.org/images/paul-cezanne/mont-sainte-victoire-3.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Kiss",
+    "Artist": "Gustav Klimt",
+    "ImageURL": "https://uploads7.wikiart.org/00142/images/57726d7eedc2cb3880b47e13/the-kiss-gustav-klimt-google-cultural-institute.jpg!Large.jpg"
+  },
+  {
+    "Title": "American Gothic",
+    "Artist": "Grant Wood",
+    "ImageURL": "https://uploads4.wikiart.org/00129/images/grant-wood/american-gothic.jpg!Large.jpg"
+  },
+  {
+    "Title": "Christina's World",
+    "Artist": "Andrew Wyeth",
+    "ImageURL": "https://uploads1.wikiart.org/images/andrew-wyeth/christina-s-world.jpg!Large.jpg"
+  },
+  {
+    "Title": "Nighthawks",
+    "Artist": "Edward Hopper",
+    "ImageURL": "https://uploads2.wikiart.org/00129/images/edward-hopper/nighthawks.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Great Wave off Kanagawa",
+    "Artist": "Katsushika Hokusai",
+    "ImageURL": "https://uploads6.wikiart.org/00129/images/katsushika-hokusai/the-great-wave-off-kanagawa.jpg!Large.jpg"
+  },
+  {
+    "Title": "Guernica",
+    "Artist": "Pablo Picasso",
+    "ImageURL": "https://uploads0.wikiart.org/00139/images/pablo-picasso/guernica-by-pablo-picasso.jpg!Large.jpg"
+  },
+  {
+    "Title": "Les Demoiselles d'Avignon",
+    "Artist": "Pablo Picasso",
+    "ImageURL": "https://uploads2.wikiart.org/00492/images/pablo-picasso/les-demoiselles-d-avignon-1907.jpg!Large.jpg"
+  },
+  {
+    "Title": "Girl before a Mirror",
+    "Artist": "Pablo Picasso",
+    "ImageURL": "https://uploads4.wikiart.org/images/pablo-picasso/girl-in-front-of-mirror-1932.jpg!Large.jpg"
+  },
+  {
+    "Title": "Starry Night Over the Rh\u00f4ne",
+    "Artist": "Vincent van Gogh",
+    "ImageURL": "https://uploads0.wikiart.org/00175/images/vincent-van-gogh/starry-night-over-the-rhone.jpg!Large.jpg"
+  },
+  {
+    "Title": "Bedroom in Arles",
+    "Artist": "Vincent van Gogh",
+    "ImageURL": "https://uploads7.wikiart.org/00213/images/vincent-van-gogh/adult-coloring-3840763.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Scream",
+    "Artist": "Edvard Munch",
+    "ImageURL": "https://uploads2.wikiart.org/images/edvard-munch/the-scream-1893(2).jpg!Large.jpg"
+  },
+  {
+    "Title": "Arrangement in Grey and Black No. 1",
+    "Artist": "James McNeill Whistler",
+    "ImageURL": "https://uploads2.wikiart.org/images/james-mcneill-whistler/arrangement-in-grey-and-black-no-1-portrait-of-the-artist-s-mother-1871.jpg!Large.jpg"
+  },
+  {
+    "Title": "Liberty Leading the People (detail July 1830)",
+    "Artist": "Eug\u00e8ne Delacroix",
+    "ImageURL": "https://uploads1.wikiart.org/00458/images/eugene-delacroix/liberty-leading-the-people-delacroix-eug-ne-1830.JPG!Large.JPG"
+  },
+  {
+    "Title": "The Creation of Adam",
+    "Artist": "Michelangelo",
+    "ImageURL": "https://uploads8.wikiart.org/00266/images/michelangelo/a-kezek-adam-teremtese.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Last Judgment (Sistine Chapel)",
+    "Artist": "Michelangelo",
+    "ImageURL": "https://uploads7.wikiart.org/images/michelangelo/the-last-judgement-1541.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Arnolfini Portrait",
+    "Artist": "Jan van Eyck",
+    "ImageURL": "https://uploads3.wikiart.org/00129/images/jan-van-eyck/the-arnolfini-wedding.jpg!Large.jpg"
+  },
+  {
+    "Title": "Girl with a Red Hat",
+    "Artist": "Johannes Vermeer",
+    "ImageURL": "https://uploads5.wikiart.org/00142/images/57726d86edc2cb3880b48f87/vermeer-girl-with-a-red-hat.JPG!Large.JPG"
+  },
+  {
+    "Title": "Judith Slaying Holofernes",
+    "Artist": "Artemisia Gentileschi",
+    "ImageURL": "https://www.wikiart.org/news/wp-content/uploads/2024/11/Judith-Beheading-Holofernes-1614-1620.png"
+  },
+  {
+    "Title": "Saturn Devouring His Son",
+    "Artist": "Francisco Goya",
+    "ImageURL": "https://uploads6.wikiart.org/00142/images/57726d7fedc2cb3880b480ca/francisco-de-goya-saturno-devorando-a-su-hijo-1819-1823.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Third of May 1808",
+    "Artist": "Francisco Goya",
+    "ImageURL": "https://uploads4.wikiart.org/images/francisco-goya/execution-of-the-defenders-of-madrid-3rd-may-1808-1814.jpg!Large.jpg"
+  },
+  {
+    "Title": "Napoleon Crossing the Alps",
+    "Artist": "Jacques-Louis David",
+    "ImageURL": "https://uploads5.wikiart.org/00380/images/jacques-louis-david/napoleon-jacques-louis-david.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Oath of the Horatii",
+    "Artist": "Jacques-Louis David",
+    "ImageURL": "https://uploads7.wikiart.org/00475/images/jacques-louis-david/0000846222-og.JPG!Large.JPG"
+  },
+  {
+    "Title": "The Swing",
+    "Artist": "Jean-Honor\u00e9 Fragonard",
+    "ImageURL": "https://uploads2.wikiart.org/00376/images/jean-honore-fragonard/psyche-showing-her-sisters-her-gifts-from-cupid-jean-honore-fragonard.jpg!Large.jpg"
+  },
+  {
+    "Title": "Wanderer Above the Sea of Fog",
+    "Artist": "Caspar David Friedrich",
+    "ImageURL": "https://uploads0.wikiart.org/images/caspar-david-friedrich/the-wanderer-above-the-sea-of-fog.jpg!Large.jpg"
+  },
+  {
+    "Title": "Ophelia",
+    "Artist": "John Everett Millais",
+    "ImageURL": "https://uploads6.wikiart.org/00129/images/john-everett-millais/ophelia.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Fighting Temeraire",
+    "Artist": "J. M. W. Turner",
+    "ImageURL": "https://uploads0.wikiart.org/images/william-turner/the-fighting-temeraire-tugged-to-her-last-berth-to-be-broken-up-1839.jpg!Large.jpg"
+  },
+  {
+    "Title": "Self-Portrait (Frida Kahlo with Thorn Necklace)",
+    "Artist": "Frida Kahlo",
+    "ImageURL": "https://uploads1.wikiart.org/images/magdalena-carmen-frieda-kahlo-y-calder%C3%B3n-de-rivera/self-portrait-with-necklace-of-thorns-1940.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Two Fridas",
+    "Artist": "Frida Kahlo",
+    "ImageURL": "https://uploads5.wikiart.org/images/magdalena-carmen-frieda-kahlo-y-calder%C3%B3n-de-rivera/the-two-fridas-1939.jpg!Large.jpg"
+  },
+  {
+    "Title": "Campbell\u2019s Soup Cans",
+    "Artist": "Andy Warhol",
+    "ImageURL": "https://uploads1.wikiart.org/00160/images/andy-warhol/cri-000000318242.jpg!Large.jpg"
+  },
+  {
+    "Title": "Marilyn Diptych",
+    "Artist": "Andy Warhol",
+    "ImageURL": "https://uploads2.wikiart.org/00304/images/andy-warhol/marilyn-diptych.jpg"
+  },
+  {
+    "Title": "No. 5, 1948",
+    "Artist": "Jackson Pollock",
+    "ImageURL": "https://uploads5.wikiart.org/temp/dc30110d-dc5a-40cd-9345-d49e74059b13.jpg!Large.jpg"
+  },
+  {
+    "Title": "Number 1A, 1948",
+    "Artist": "Jackson Pollock",
+    "ImageURL": "https://uploads3.wikiart.org/no-1-1948(1).jpg!Large.jpg"
+  },
+  {
+    "Title": "Broadway Boogie Woogie",
+    "Artist": "Piet Mondrian",
+    "ImageURL": "https://uploads3.wikiart.org/images/piet-mondrian/broadway-boogie-woogie-1943.jpg!Large.jpg"
+  },
+  {
+    "Title": "Composition with Red, Blue and Yellow",
+    "Artist": "Piet Mondrian",
+    "ImageURL": "https://uploads2.wikiart.org/00441/images/piet-mondrian/piet-mondriaan-composition-no-iv-with-red-blue-and-yellow-1929.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Son of Man",
+    "Artist": "Ren\u00e9 Magritte",
+    "ImageURL": "https://uploads3.wikiart.org/images/rene-magritte/son-of-man-1964(1).jpg!Large.jpg"
+  },
+  {
+    "Title": "The Treachery of Images",
+    "Artist": "Ren\u00e9 Magritte",
+    "ImageURL": "https://uploads8.wikiart.org/images/rene-magritte/the-treachery-of-images-this-is-not-a-pipe-1948(2).jpg!Large.jpg"
+  },
+  {
+    "Title": "The Birth of the World",
+    "Artist": "Joan Mir\u00f3",
+    "ImageURL": "https://uploads3.wikiart.org/images/joan-miro/the-birth-of-the-world.jpg!Large.jpg"
+  },
+  {
+    "Title": "Arnolfini Portrait",
+    "Artist": "Jan van Eyck",
+    "ImageURL": "https://uploads3.wikiart.org/00129/images/jan-van-eyck/the-arnolfini-wedding.jpg!Large.jpg"
+  },
+  {
+    "Title": "The Kiss",
+    "Artist": "Auguste Rodin (painting by Klimt already listed)",
+    "ImageURL": "https://www.wikiart.org/store/media/catalog/product/cache/54a4ffdcd12dd638f45928ce89a986eb/8/1/819404_v1.jpg"
+  }
+]
