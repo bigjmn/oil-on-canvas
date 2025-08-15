@@ -29,6 +29,7 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
   const [players, setPlayers] = React.useState<Player[]>(mockPlayers);
   const [round, setRound] = React.useState(1);
   const [currentVotingPaintingIndex, setCurrentVotingPaintingIndex] = React.useState(0);
+  const gameId = params.gameId;
 
   // In a real app, this would be determined by the game state from the server
   const paintingsForRound = React.useMemo(() => allPaintings.slice(0, 2), []);
@@ -60,7 +61,7 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
   const renderPhase = () => {
     switch (phase) {
       case 'lobby':
-        return <Lobby players={players} gameId={params.gameId} onStartGame={handleStartGame} />;
+        return <Lobby players={players} gameId={gameId} onStartGame={handleStartGame} />;
       case 'submission':
         return (
           <SubmissionPhase
@@ -96,7 +97,7 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
             </div>
         )
       default:
-        return <Lobby players={players} gameId={params.gameId} onStartGame={handleStartGame} />;
+        return <Lobby players={players} gameId={gameId} onStartGame={handleStartGame} />;
     }
   };
 
