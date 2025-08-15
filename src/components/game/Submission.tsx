@@ -68,14 +68,14 @@ export default function SubmissionPhase({ round, paintings, onSubmissionEnd }: S
             <div className="w-24 text-2xl font-bold font-mono bg-primary text-primary-foreground rounded-md py-1 px-2">{timeLeft}s</div>
         </div>
         <Progress value={(timeLeft / ROUND_DURATION) * 100} className="w-full mt-2 h-2" />
-        <CardTitle className="font-headline text-4xl pt-4">Submit Your Titles</CardTitle>
+        <CardTitle className="font-headline text-3xl sm:text-4xl pt-4">Submit Your Titles</CardTitle>
         <CardDescription>You have two paintings. Give them your best shot!</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid md:grid-cols-2 gap-8">
           {paintings.map((painting) => (
             <div key={painting.id} className="flex flex-col gap-4">
-              <div className="aspect-w-3 aspect-h-4 overflow-hidden rounded-lg border-4 border-card shadow-lg">
+              <div className="aspect-[3/4] overflow-hidden rounded-lg border-4 border-card shadow-lg">
                 <Image
                   src={painting.imageUrl}
                   alt={painting.title}

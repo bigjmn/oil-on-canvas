@@ -44,8 +44,8 @@ export default function VotingPhase({ round, painting, submissions, players, onV
   const getUsername = (playerId: string) => players.find(p => p.id === playerId)?.username || 'Unknown Artist';
 
   return (
-    <div className="grid md:grid-cols-2 gap-8 items-start">
-        <div className="aspect-w-3 aspect-h-4 overflow-hidden rounded-lg border-4 border-card shadow-lg sticky top-8">
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+        <div className="aspect-[3/4] overflow-hidden rounded-lg border-4 border-card shadow-lg sticky top-8 w-full max-w-md mx-auto lg:max-w-none">
             <Image
                 src={painting.imageUrl}
                 alt={painting.title}
@@ -63,7 +63,7 @@ export default function VotingPhase({ round, painting, submissions, players, onV
                     {!showResults && <div className="w-24 text-2xl font-bold font-mono bg-primary text-primary-foreground rounded-md py-1 px-2">{timeLeft}s</div>}
                 </div>
                 {!showResults && <Progress value={(timeLeft / VOTE_DURATION) * 100} className="w-full mt-2 h-2" />}
-                <CardTitle className="font-headline text-4xl pt-4">
+                <CardTitle className="font-headline text-3xl sm:text-4xl pt-4">
                     {showResults ? "Results" : "Choose the Best Title"}
                 </CardTitle>
                  <CardDescription>

@@ -12,12 +12,12 @@ export default function Home() {
 
   return (
     <>
-      <main className="flex min-h-screen w-full flex-col items-center justify-center p-8">
+      <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <h1 className="font-headline text-5xl font-bold tracking-tight md:text-7xl lg:text-8xl">
             Artful Antics
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
+          <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-xl">
             Where legendary art meets your questionable wit. Title timeless masterpieces and vote for the most hilarious creations.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">

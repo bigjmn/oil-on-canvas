@@ -87,11 +87,11 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
       case 'game-over':
         const winner = [...players].sort((a,b) => b.score - a.score)[0];
         return (
-             <div className="flex flex-col items-center justify-center text-center p-8 bg-card rounded-xl shadow-2xl">
-                <h1 className="font-headline text-5xl font-bold">Game Over!</h1>
-                <p className="mt-4 text-2xl">The winner is</p>
-                <p className="font-headline text-4xl text-primary font-bold my-4">{winner.username}</p>
-                <p className="text-xl">with {winner.score} points!</p>
+             <div className="flex flex-col items-center justify-center text-center p-4 sm:p-8 bg-card rounded-xl shadow-2xl">
+                <h1 className="font-headline text-4xl sm:text-5xl font-bold">Game Over!</h1>
+                <p className="mt-4 text-xl sm:text-2xl">The winner is</p>
+                <p className="font-headline text-3xl sm:text-4xl text-primary font-bold my-4">{winner.username}</p>
+                <p className="text-lg sm:text-xl">with {winner.score} points!</p>
                 <Button onClick={() => setPhase('lobby')} className="mt-8">Play Again</Button>
             </div>
         )
