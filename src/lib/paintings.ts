@@ -1,0 +1,68 @@
+import type { Painting } from './types';
+
+export const paintings: Painting[] = [
+  {
+    id: 'p1',
+    title: 'Mona Lisa',
+    artist: 'Leonardo da Vinci',
+    year: 'c. 1503–1506',
+    imageUrl: 'https://placehold.co/800x1200.png',
+    imageHint: 'woman portrait',
+  },
+  {
+    id: 'p2',
+    title: 'The Starry Night',
+    artist: 'Vincent van Gogh',
+    year: '1889',
+    imageUrl: 'https://placehold.co/1000x800.png',
+    imageHint: 'night sky',
+  },
+  {
+    id: 'p3',
+    title: 'The Persistence of Memory',
+    artist: 'Salvador Dalí',
+    year: '1931',
+    imageUrl: 'https://placehold.co/1200x800.png',
+    imageHint: 'melting clocks',
+  },
+  {
+    id: 'p4',
+    title: 'The Scream',
+    artist: 'Edvard Munch',
+    year: '1893',
+    imageUrl: 'https://placehold.co/800x1000.png',
+    imageHint: 'person screaming',
+  },
+  {
+    id: 'p5',
+    title: 'Girl with a Pearl Earring',
+    artist: 'Johannes Vermeer',
+    year: 'c. 1665',
+    imageUrl: 'https://placehold.co/800x950.png',
+    imageHint: 'woman portrait',
+  },
+  {
+    id: 'p6',
+    title: 'American Gothic',
+    artist: 'Grant Wood',
+    year: '1930',
+    imageUrl: 'https://placehold.co/800x980.png',
+    imageHint: 'farmer couple',
+  },
+   {
+    id: 'p7',
+    title: 'The Night Watch',
+    artist: 'Rembrandt van Rijn',
+    year: '1642',
+    imageUrl: 'https://placehold.co/1200x1000.png',
+    imageHint: 'militia company',
+  },
+  {
+    id: 'p8',
+    title: 'The Birth of Venus',
+    artist: 'Sandro Botticelli',
+    year: 'c. 1484–1486',
+    imageUrl: 'https://placehold.co/1200x750.png',
+    imageHint: 'goddess sea',
+  },
+];
