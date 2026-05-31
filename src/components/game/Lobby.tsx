@@ -13,6 +13,7 @@ import type { Player } from '@/lib/types';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Crown, Share2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import WereYouAware from '@/components/game/WereYouAware';
 
 interface LobbyProps {
   players: Player[];
@@ -33,11 +34,12 @@ export default function Lobby({ players, gameId, onStartGame, isHost }: LobbyPro
   };
 
   return (
+    <>
     <Card className="w-full max-w-2xl mx-auto shadow-xl">
       <CardHeader className="text-center">
         <CardTitle className="font-headline text-3xl sm:text-4xl">Game Lobby</CardTitle>
         <CardDescription>
-          Waiting for the host to start the game. More players can join!
+          Waiting for the host to start the game.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -49,7 +51,7 @@ export default function Lobby({ players, gameId, onStartGame, isHost }: LobbyPro
           </Button>
         </div>
         <div>
-          <h3 className="text-lg font-bold text-center mb-4">Artists in the Studio ({players.length})</h3>
+          <h3 className="text-lg font-bold text-center mb-4">Lovers of Fine Art ({players.length})</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-4">
             {players.map((player) => (
               <div key={player.id} className="flex flex-col items-center gap-2 p-3 rounded-md bg-background">
@@ -76,5 +78,7 @@ export default function Lobby({ players, gameId, onStartGame, isHost }: LobbyPro
         )}
       </CardFooter>
     </Card>
+    <WereYouAware />
+    </>
   );
 }

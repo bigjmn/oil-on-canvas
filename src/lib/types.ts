@@ -25,8 +25,9 @@ export interface Game {
     phase: GamePhase;
     round: number;
     paintingsForRound: Painting[];
-    // We might not need this if we fetch submissions directly
-    // submissions: Submission[]; 
+    paintingAssignments?: { [playerId: string]: string[] }; // playerId → [paintingId, paintingId]
+    phaseEndTime?: number; // Unix timestamp (ms) when the current phase ends
+    currentVotingPaintingIndex?: number; // Which painting is being voted on (0-indexed)
 }
 
 

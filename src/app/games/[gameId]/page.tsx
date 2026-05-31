@@ -9,8 +9,14 @@ import Scoreboard from '@/components/game/Scoreboard';
 import { paintings as allPaintings } from '@/lib/paintings';
 import { Button } from '@/components/ui/button';
 import { db } from '@/lib/firebase';
-import { doc, collection, onSnapshot, getDocs, updateDoc, writeBatch, increment, query, where } from 'firebase/firestore';
+import { doc, collection, onSnapshot, getDocs, updateDoc, writeBatch, increment, query, where, addDoc, Timestamp } from 'firebase/firestore';
+
+const ttl = () => ({ expiresAt: Timestamp.fromMillis(Date.now() + 2 * 60 * 60 * 1000) });
 import { Skeleton } from '@/components/ui/skeleton';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
 
 
 // Helper to shuffle an array
@@ -32,13 +38,16 @@ function shuffle(array: any[]) {
 }
 
 
-export default function GamePage({ params }: { params: { gameId: string } }) {
-  const gameId = React.use(params).gameId;
+export default function GamePage({ params }: { params: Promise<{ gameId: string }> }) {
+  const { gameId } = React.use(params);
   const [game, setGame] = React.useState<Game | null>(null);
   const [players, setPlayers] = React.useState<Player[]>([]);
   const [submissions, setSubmissions] = React.useState<Submission[]>([]);
   const [localPlayer, setLocalPlayer] = React.useState<Player | null>(null);
-  const [currentVotingPaintingIndex, setCurrentVotingPaintingIndex] = React.useState(0);
+  const [prevScores, setPrevScores] = React.useState<Record<string, number>>({});
+  const [joinUsername, setJoinUsername] = React.useState('');
+  const [isJoining, setIsJoining] = React.useState(false);
+  const { toast } = useToast();
 
 
   React.useEffect(() => {
@@ -88,38 +97,85 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
   }, [gameId, game]);
 
 
-  const handleStartGame = async () => {
-    if (localPlayer?.isHost) {
-      const gameDocRef = doc(db, 'games', gameId);
-      const paintingsForGame = shuffle([...allPaintings]);
-      const paintingsForFirstRound = paintingsForGame.slice(0, 2);
-
-      await updateDoc(gameDocRef, {
-        phase: 'submission',
-        round: 1,
-        paintingsForRound: paintingsForFirstRound,
-        allPaintings: paintingsForGame, // Store the shuffled list
-      });
+  const handleDirectJoin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const username = joinUsername.trim();
+    if (username.length < 2) return;
+    setIsJoining(true);
+    try {
+      const playersColRef = collection(db, 'games', gameId, 'players');
+      const playerDocRef = await addDoc(playersColRef, { username, score: 0, isHost: false });
+      const player = { id: playerDocRef.id, username, isHost: false };
+      localStorage.setItem('artful-antics-user', JSON.stringify(player));
+      setLocalPlayer(player as Player);
+    } catch {
+      toast({ variant: 'destructive', title: 'Could not join', description: 'Please try again.' });
+    } finally {
+      setIsJoining(false);
     }
+  };
+
+  const buildAssignments = (playerIds: string[], roundPaintings: PaintingType[]) => {
+    const assignments: { [playerId: string]: string[] } = {};
+    const shuffledIds = shuffle([...playerIds]);
+    shuffledIds.forEach((playerId, i) => {
+      assignments[playerId] = [
+        roundPaintings[i].id,
+        roundPaintings[(i + 1) % shuffledIds.length].id,
+      ];
+    });
+    return assignments;
+  };
+
+  const handleStartGame = async () => {
+    if (!localPlayer?.isHost) return;
+    const gameDocRef = doc(db, 'games', gameId);
+    const numPlayers = players.length;
+    const paintingsForGame = shuffle([...allPaintings]);
+    const paintingsForFirstRound = paintingsForGame.slice(0, numPlayers);
+    const assignments = buildAssignments(players.map(p => p.id), paintingsForFirstRound);
+
+    await updateDoc(gameDocRef, {
+      phase: 'submission',
+      round: 1,
+      paintingsForRound: paintingsForFirstRound,
+      paintingAssignments: assignments,
+      allPaintings: paintingsForGame,
+      phaseEndTime: Date.now() + 60 * 1000,
+      ...ttl(),
+    });
   };
 
   const handleSubmissionsEnd = async () => {
       if (localPlayer?.isHost) {
         const gameDocRef = doc(db, 'games', gameId);
-        await updateDoc(gameDocRef, { phase: 'voting' });
-        setCurrentVotingPaintingIndex(0);
+        await updateDoc(gameDocRef, {
+          phase: 'voting',
+          currentVotingPaintingIndex: 0,
+          phaseEndTime: Date.now() + 20 * 1000,
+          ...ttl(),
+        });
       }
   };
   
   const handleVoteEnd = async () => {
-     if (currentVotingPaintingIndex < (game?.paintingsForRound.length ?? 0) - 1) {
-      setCurrentVotingPaintingIndex(prev => prev + 1);
+    if (!localPlayer?.isHost) return;
+
+    const currentIndex = game?.currentVotingPaintingIndex ?? 0;
+    const gameDocRef = doc(db, 'games', gameId);
+
+    if (currentIndex < (game?.paintingsForRound.length ?? 0) - 1) {
+      // Move to next painting
+      await updateDoc(gameDocRef, {
+        currentVotingPaintingIndex: currentIndex + 1,
+        phaseEndTime: Date.now() + 20 * 1000,
+        ...ttl(),
+      });
     } else {
-       if (localPlayer?.isHost) {
-         await calculateScores();
-         const gameDocRef = doc(db, 'games', gameId);
-         await updateDoc(gameDocRef, { phase: 'scoreboard' });
-       }
+      // Snapshot scores before calculating so Scoreboard can animate the delta
+      setPrevScores(Object.fromEntries(players.map(p => [p.id, p.score])));
+      await calculateScores();
+      await updateDoc(gameDocRef, { phase: 'scoreboard', ...ttl() });
     }
   };
   
@@ -149,58 +205,110 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
 
 
   const handleNextRound = async () => {
-    if (localPlayer?.isHost) {
-        const nextRound = (game?.round ?? 0) + 1;
-        if (nextRound > 3) { // Assuming 3 rounds
-            const gameDocRef = doc(db, 'games', gameId);
-            await updateDoc(gameDocRef, { phase: 'game-over' });
-        } else {
-            const gameDocRef = doc(db, 'games', gameId);
-            const allPaintingsForGame = (game as any).allPaintings;
-            const paintingsForNextRound = allPaintingsForGame.slice(nextRound * 2 - 2, nextRound * 2);
+    if (!localPlayer?.isHost) return;
+    const nextRound = (game?.round ?? 0) + 1;
+    const gameDocRef = doc(db, 'games', gameId);
+    if (nextRound > 3) {
+      await updateDoc(gameDocRef, { phase: 'game-over', ...ttl() });
+    } else {
+      const allPaintingsForGame = (game as any).allPaintings as PaintingType[];
+      const numPlayers = players.length;
+      const startIdx = (nextRound - 1) * numPlayers;
+      const paintingsForNextRound = allPaintingsForGame.slice(startIdx, startIdx + numPlayers);
+      const assignments = buildAssignments(players.map(p => p.id), paintingsForNextRound);
 
-            await updateDoc(gameDocRef, {
-                phase: 'submission',
-                round: nextRound,
-                paintingsForRound: paintingsForNextRound,
-            });
-            setCurrentVotingPaintingIndex(0);
-        }
+      await updateDoc(gameDocRef, {
+        phase: 'submission',
+        round: nextRound,
+        paintingsForRound: paintingsForNextRound,
+        paintingAssignments: assignments,
+        phaseEndTime: Date.now() + 60 * 1000,
+        ...ttl(),
+      });
     }
   }
 
   const renderPhase = () => {
-    if (!game || !localPlayer) {
+    if (!game) {
       return (
-         <div className="flex flex-col items-center justify-center text-center p-8">
-            <Skeleton className="h-12 w-48 mb-4" />
-            <Skeleton className="h-8 w-64 mb-8" />
-            <div className="w-full max-w-2xl space-y-4">
-              <Skeleton className="h-16 w-full" />
-              <Skeleton className="h-40 w-full" />
-              <Skeleton className="h-12 w-full" />
-            </div>
+        <div className="flex flex-col items-center justify-center text-center p-8">
+          <Skeleton className="h-12 w-48 mb-4" />
+          <Skeleton className="h-8 w-64 mb-8" />
+          <div className="w-full max-w-2xl space-y-4">
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-40 w-full" />
+            <Skeleton className="h-12 w-full" />
+          </div>
         </div>
-      )
+      );
+    }
+
+    if (!localPlayer) {
+      if (game.phase !== 'lobby') {
+        return (
+          <Card className="w-full max-w-md mx-auto shadow-xl text-center">
+            <CardHeader>
+              <CardTitle className="font-headline text-3xl">Game in Progress</CardTitle>
+              <CardDescription>This game has already started. Try not being late next time.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button variant="outline" onClick={() => window.location.href = '/'}>Back to Home</Button>
+            </CardContent>
+          </Card>
+        );
+      }
+      return (
+        <Card className="w-full max-w-md mx-auto shadow-xl">
+          <CardHeader className="text-center">
+            <CardTitle className="font-headline text-3xl">Join Game</CardTitle>
+            <CardDescription>Enter your name to join room <strong>{gameId}</strong>.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleDirectJoin} className="flex flex-col gap-4">
+              <Input
+                placeholder="Your name (e.g. Frida Kahlolo)"
+                value={joinUsername}
+                onChange={e => setJoinUsername(e.target.value)}
+                minLength={2}
+                maxLength={20}
+                required
+                disabled={isJoining}
+              />
+              <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90" disabled={isJoining || joinUsername.trim().length < 2}>
+                {isJoining && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Join the Gallery
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      );
     }
 
     switch (game.phase) {
       case 'lobby':
         return <Lobby players={players} gameId={gameId} onStartGame={handleStartGame} isHost={localPlayer.isHost} />;
-      case 'submission':
+      case 'submission': {
+        const assignments = game.paintingAssignments ?? {};
+        const myPaintingIds = assignments[localPlayer.id] ?? [];
+        const myPaintings = game.paintingsForRound.filter(p => myPaintingIds.includes(p.id));
         return (
           <SubmissionPhase
             round={game.round}
-            paintings={game.paintingsForRound}
+            paintings={myPaintings}
             onSubmissionEnd={handleSubmissionsEnd}
             gameId={gameId}
             playerId={localPlayer.id}
             isHost={localPlayer.isHost}
+            phaseEndTime={game.phaseEndTime}
           />
         );
-      case 'voting':
-        const currentPainting = game.paintingsForRound[currentVotingPaintingIndex];
+      }
+      case 'voting': {
+        const votingIndex = game.currentVotingPaintingIndex ?? 0;
+        const currentPainting = game.paintingsForRound[votingIndex];
         const submissionsForPainting = submissions.filter(s => s.paintingId === currentPainting.id);
+        const myPaintingIds = (game.paintingAssignments ?? {})[localPlayer.id] ?? [];
+        const canVote = !myPaintingIds.includes(currentPainting.id);
         return (
           <VotingPhase
             key={currentPainting.id}
@@ -211,10 +319,14 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
             onVoteEnd={handleVoteEnd}
             gameId={gameId}
             localPlayerId={localPlayer.id}
+            phaseEndTime={game.phaseEndTime}
+            isHost={localPlayer.isHost}
+            canVote={canVote}
           />
         );
+      }
       case 'scoreboard':
-        return <Scoreboard round={game.round} players={players} onNextRound={handleNextRound} isHost={localPlayer.isHost} />;
+        return <Scoreboard round={game.round} players={players} onNextRound={handleNextRound} isHost={localPlayer.isHost} prevScores={prevScores} />;
       case 'game-over':
         const winner = [...players].sort((a,b) => b.score - a.score)[0];
         return (
@@ -231,9 +343,14 @@ export default function GamePage({ params }: { params: { gameId: string } }) {
     }
   };
 
+  const isVoting = game?.phase === 'voting';
+
   return (
-    <main className="flex min-h-screen w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-5xl mx-auto">
+    <main className={isVoting
+      ? "flex h-dvh w-full overflow-hidden"
+      : "flex min-h-screen w-full items-center justify-center p-4 sm:p-8"
+    }>
+      <div className={isVoting ? "w-full h-full" : "w-full max-w-5xl mx-auto"}>
         {renderPhase()}
       </div>
     </main>

@@ -25,7 +25,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import type { DialogProps } from '@radix-ui/react-dialog';
 import { db } from '@/lib/firebase';
-import { doc, setDoc, collection, addDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, addDoc, Timestamp } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
 import React from 'react';
 
@@ -66,6 +66,7 @@ export function CreateGameDialog({ ...props }: DialogProps) {
         phase: 'lobby',
         round: 0,
         createdAt: new Date(),
+        expiresAt: Timestamp.fromMillis(Date.now() + 2 * 60 * 60 * 1000), // 2 hours
       });
 
       // Add player to subcollection

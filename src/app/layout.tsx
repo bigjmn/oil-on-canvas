@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Artful Antics',
-  description: 'A hilarious game of titling famous paintings.',
+  title: 'Oil on Canvs',
+  description: 'Retitling famous paintings for pleasure and profit.',
 };
 
 export default function RootLayout({

@@ -20,10 +20,10 @@ export default function Home() {
       <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <h1 className="font-headline text-5xl font-bold tracking-tight md:text-7xl lg:text-8xl">
-            Artful Antics
+            Oil on Canvas
           </h1>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-xl">
-            Where legendary art meets your questionable wit. Title timeless masterpieces and vote for the most hilarious creations.
+            The art is dece, but the titles suck - let's come up with new ones. 
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Button
