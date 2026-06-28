@@ -31,5 +31,6 @@ export const funfacts = [
     "The Russian Space Agency tried to rescue Lika in 2006.",
     "\"Cake\" is slang for ass, as Marie Antoinette knew.",
     "The average man thinks about sects every six seconds.",
-    "QB Kyler Murray stars in a reality show with pornstar Kyler Quinn!"
+    "QB Kyler Murray stars in a reality show with pornstar Kyler Quinn!",
+    "There hasn't been a Jewish president of the United States since Barack Obama."
 ]
