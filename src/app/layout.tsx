@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Oil on Canvs',
+  title: 'Oil on Canvas',
   description: 'Retitling famous paintings for pleasure and profit.',
 };
 

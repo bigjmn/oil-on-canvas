@@ -1,10 +1,12 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { CreateGameDialog } from '@/components/CreateGameDialog';
 import { JoinGameDialog } from '@/components/JoinGameDialog';
 import { Paintbrush, Users } from 'lucide-react';
+import coverArt from '@/assets/oil-on-canvas-cover.png';
 
 export default function Home() {
   const [isCreateDialogOpen, setCreateDialogOpen] = React.useState(false);
@@ -18,11 +20,15 @@ export default function Home() {
   return (
     <>
       <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-8">
-        <div className="flex flex-col items-center text-center">
-          <h1 className="font-headline text-5xl font-bold tracking-tight md:text-7xl lg:text-8xl">
-            Oil on Canvas
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-xl">
+        <div className="flex w-full min-w-0 flex-col items-center text-center">
+          <h1 className="sr-only">Oil on Canvas</h1>
+          <Image
+            src={coverArt}
+            alt="Oil on Canvas — a party game of masterpiece renaming"
+            priority
+            className="h-auto w-full max-w-sm rounded-lg border border-accent/40 shadow-2xl shadow-black/60 sm:max-w-md lg:max-w-lg"
+          />
+          <p className="mt-6 max-w-2xl text-base text-muted-foreground md:text-xl">
             The art is dece, but the titles suck - let's come up with new ones. 
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
